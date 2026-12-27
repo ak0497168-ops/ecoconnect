@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Rising Sun -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M54,34 A10,10 0 1,0 54,54 A10,10 0 1,0 54,34 Z" />
+    
+    <!-- Mountain Peaks -->
+    <path
+        android:fillColor="#52B788"
+        android:pathData="M30,68 L44,48 L56,64 L66,52 L78,68 Z" />
+
+    <!-- Foreground Mountain & Path -->
+    <path
+        android:fillColor="#2D6A4F"
+        android:pathData="M38,72 L48,58 L62,76 L38,76 Z" />
+    <path
+        android:fillColor="#E9D8A6"
+        android:pathData="M51,76 L54,66 L57,76 Z" />
+
+    <!-- Eco Leaf Emblem wrapping the view -->
+    <path
+        android:fillColor="#D8F3DC"
+        android:pathData="M54,24 C68,24 76,36 74,54 C72,66 64,74 54,76 C56,68 56,58 52,50 C48,42 42,36 34,34 C40,27 47,24 54,24 Z" />
+    <path
+        android:strokeColor="#1B4332"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,26 C54,42 48,58 40,68" />
+</vector>

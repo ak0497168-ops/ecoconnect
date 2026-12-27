@@ -1,0 +1,1902 @@
+============================================================
+ECOCONNECT — COMPLETE GUIDE TOURISM PACKAGE & TOURIST
+TRACKING + PAYMENT SYSTEM
+============================================================
+
+IMPORTANT:
+This is an enhancement to the EXISTING EcoConnect Android
+application.
+
+DO NOT rebuild the application from scratch.
+
+DO NOT remove existing features.
+
+DO NOT redesign existing screens unnecessarily.
+
+Keep all existing:
+
+- React Native + Expo Android application
+- Supabase backend
+- Authentication
+- Tourist account
+- Local Guide account
+- Admin account
+- Tourist/Guide role system
+- Destination system
+- Patratu Valley
+- Guide profiles
+- Guide booking
+- Guide availability
+- Guide verification
+- Admin dashboard
+- Destination management
+- Hindi/English support
+- Low-data mode
+- Trip planner
+- Existing navigation
+
+The new system must be integrated into the existing application.
+
+============================================================
+CORE NEW CONCEPT
+============================================================
+
+After a tourist requests/books a guide, the guide receives a:
+
+TOURISM REQUEST
+
+The guide can open that request and create a complete:
+
+TOURISM PACKAGE
+
+for that particular tourist/family.
+
+The package can contain:
+
+1. Homestay / Accommodation
+2. Transportation
+3. Traditional / Local Food
+4. Local Experiences
+5. Guide Service
+6. Other tourism-related services
+
+The guide enters:
+
+- Description
+- Quantity
+- Price
+- Date/time where applicable
+- Location
+- Images
+
+The system automatically calculates:
+
+SUBTOTAL
++
+8% ECOCONNECT TOURISM PROCESSING FEE
+=
+FINAL TOURISM PACKAGE PRICE
+
+The guide must NOT be allowed to manually change the 8% processing fee.
+
+============================================================
+PHASE 1
+GUIDE-SIDE TOURISM PACKAGE DASHBOARD
+============================================================
+
+Create a professional GUIDE-ONLY dashboard.
+
+Only authenticated users with:
+
+role = "guide"
+
+can access this dashboard.
+
+Tourists must NOT be able to create or modify tourism packages.
+
+Admins can monitor packages but should not impersonate or modify
+guide-owned package details unless an explicit administrative
+override is implemented later.
+
+============================================================
+GUIDE DASHBOARD STRUCTURE
+============================================================
+
+Guide Dashboard:
+
+------------------------------------------------
+HEADER
+------------------------------------------------
+
+EcoConnect Guide
+
+Guide name
+Profile image
+Verification status
+
+Notifications
+
+------------------------------------------------
+MAIN CARDS
+------------------------------------------------
+
+Pending Tourism Requests
+
+Active Packages
+
+Upcoming Tours
+
+Completed Tours
+
+Total Earnings
+
+------------------------------------------------
+REQUESTS
+------------------------------------------------
+
+Show:
+
+"Tourism Requests"
+
+Each request card displays:
+
+Tourism Request ID
+Tourist Name
+Destination
+Travel Date
+Number of Travellers
+Duration
+Booking Date
+Status
+
+Example:
+
+Request ID:
+EC-2026-000124
+
+Tourist:
+Rahul Kumar
+
+Destination:
+Patratu Valley
+
+Travel Date:
+15 November 2026
+
+Travellers:
+4
+
+Duration:
+2 Days / 1 Night
+
+Status:
+Guide Booking Confirmed
+
+Button:
+
+CREATE TOURISM PACKAGE
+
+============================================================
+IMPORTANT REQUEST RELATIONSHIP
+============================================================
+
+Every guide booking must have a unique:
+
+TOURISM REQUEST ID
+
+Example:
+
+EC-2026-000124
+
+This same ID must be used throughout the entire tourism process.
+
+The ID connects:
+
+Tourist
+↓
+Guide Booking
+↓
+Tourism Package
+↓
+Package Items
+↓
+Payment
+↓
+Tour Tracking
+↓
+Completion
+
+Do NOT generate different IDs for each stage.
+
+============================================================
+TOURISM PACKAGE CREATION
+============================================================
+
+When the guide clicks:
+
+CREATE TOURISM PACKAGE
+
+open:
+
+"Create Tourism Package"
+
+Show the tourist request information at the top.
+
+------------------------------------------------
+TRIP INFORMATION
+------------------------------------------------
+
+Request ID
+Tourist Name
+Destination
+Travel Date
+Return Date
+Number of Travellers
+Duration
+Pickup Location
+Drop Location
+
+These fields should be clearly visible.
+
+The guide should not accidentally edit core booking information.
+
+============================================================
+SECTION 1 — HOMESTAY
+============================================================
+
+Create:
+
+ADD HOMESTAY
+
+Guide can enter:
+
+Homestay Name
+Location
+Number of Nights
+Room Type
+Number of Rooms
+Facilities
+Description
+Price Per Night
+Total Price
+Images
+
+Example:
+
+Homestay:
+Green Valley Tribal Homestay
+
+Location:
+Patratu
+
+Nights:
+1
+
+Rooms:
+2
+
+Price per night:
+₹1,500
+
+The system calculates:
+
+₹1,500 × 2 rooms × 1 night
+
+=
+
+₹3,000
+
+Allow the guide to upload homestay images.
+
+Use Supabase Storage.
+
+Guide can:
+
+Add
+Edit
+Delete
+
+their package homestay item before the package is completed.
+
+============================================================
+SECTION 2 — TRANSPORTATION
+============================================================
+
+Create:
+
+ADD TRANSPORTATION
+
+Guide can select:
+
+Private Car
+SUV
+Van
+Auto
+Local Transport
+Other
+
+Fields:
+
+Vehicle Type
+Pickup Location
+Drop Location
+Travel Date
+Distance if applicable
+Description
+Price
+Image
+
+Example:
+
+SUV
+
+Patratu → Local Sightseeing
+
+₹2,500
+
+Guide can:
+
+Add
+Edit
+Delete
+
+transportation items.
+
+============================================================
+SECTION 3 — TRADITIONAL FOOD
+============================================================
+
+Create:
+
+ADD LOCAL / TRADITIONAL FOOD
+
+Fields:
+
+Food Name
+Provider Name
+Location
+Meal Type
+
+Options:
+
+Breakfast
+Lunch
+Dinner
+Snacks
+Traditional Meal
+
+Number of People
+Number of Meals
+Price Per Person
+Total Price
+Description
+Food Image
+
+Example:
+
+Traditional Tribal Lunch
+
+4 people
+
+₹250/person
+
+Total:
+
+₹1,000
+
+Guide can add multiple food items.
+
+============================================================
+SECTION 4 — GUIDE SERVICE
+============================================================
+
+The guide's own service should automatically be included.
+
+Display:
+
+Guide Service
+
+Guide Name
+
+Number of Days
+
+Guide Daily Rate
+
+Total Guide Fee
+
+Example:
+
+₹800/day × 2 days
+
+₹1,600
+
+The guide should not create a duplicate guide service item.
+
+Use the guide's existing profile pricing where possible.
+
+============================================================
+SECTION 5 — LOCAL EXPERIENCES
+============================================================
+
+Allow the guide to add optional experiences.
+
+Examples:
+
+Village Walk
+Tribal Cultural Experience
+Nature Walk
+Photography Tour
+Local Craft Experience
+Traditional Music/Cultural Program
+Forest Experience
+
+Fields:
+
+Experience Name
+Location
+Duration
+Description
+Number of People
+Price
+Image
+
+Guide can add multiple experiences.
+
+============================================================
+SECTION 6 — OTHER SERVICES
+============================================================
+
+Create:
+
+ADD OTHER SERVICE
+
+Fields:
+
+Service Name
+Description
+Quantity
+Unit Price
+Total Price
+Image
+
+Examples:
+
+Local Interpreter
+Parking
+Entry Assistance
+Local Activity
+Special Arrangement
+
+============================================================
+PACKAGE ITEM MANAGEMENT
+============================================================
+
+Display every package item as a professional card.
+
+Each card must show:
+
+Image
+Category
+Name
+Description
+Quantity
+Unit Price
+Total Price
+
+Buttons:
+
+EDIT
+
+DELETE
+
+The guide can modify package items until the package is marked:
+
+COMPLETED / FINALIZED
+
+============================================================
+AUTOMATIC PRICE CALCULATION
+============================================================
+
+This is a critical feature.
+
+The guide enters individual prices.
+
+The system automatically calculates:
+
+Homestay Total
++
+Transportation Total
++
+Food Total
++
+Guide Service Total
++
+Experience Total
++
+Other Services Total
+
+=
+
+PACKAGE SUBTOTAL
+
+Then automatically calculate:
+
+ECOCONNECT TOURISM PROCESSING FEE
+
+Processing fee:
+
+8%
+
+Formula:
+
+processingFee = subtotal × 0.08
+
+Then:
+
+finalTotal = subtotal + processingFee
+
+Example:
+
+Homestay       ₹3,000
+Transport      ₹2,500
+Food           ₹1,000
+Guide Service  ₹1,600
+Experience     ₹1,500
+
+----------------------------
+
+Subtotal       ₹9,600
+
+EcoConnect Fee
+8%             ₹768
+
+----------------------------
+
+FINAL TOTAL    ₹10,368
+
+IMPORTANT:
+
+The guide cannot edit:
+
+8%
+
+The guide cannot manually enter:
+
+Processing Fee
+
+The system must calculate it.
+
+============================================================
+PRICE SUMMARY UI
+============================================================
+
+Create a professional fixed summary section.
+
+PACKAGE PRICE SUMMARY
+
+Accommodation       ₹3,000
+Transportation      ₹2,500
+Food                ₹1,000
+Guide Service       ₹1,600
+Experiences         ₹1,500
+
+--------------------------------
+
+Subtotal             ₹9,600
+
+EcoConnect Fee (8%)    ₹768
+
+--------------------------------
+
+TOTAL PACKAGE PRICE  ₹10,368
+
+Add a clear explanation:
+
+"EcoConnect Tourism Processing Fee (8%) supports platform
+operations, technology, customer support, coordination and
+tourism management services."
+
+============================================================
+CURRENCY
+============================================================
+
+Use:
+
+₹ Indian Rupee
+
+Always display prices using Indian number formatting.
+
+Example:
+
+₹10,368
+
+not:
+
+10368 INR
+
+============================================================
+PACKAGE STATUS
+============================================================
+
+Package status should progress through:
+
+DRAFT
+
+↓
+
+READY FOR REVIEW
+
+↓
+
+FINALIZED
+
+↓
+
+PAYMENT PENDING
+
+↓
+
+PARTIALLY PAID
+
+↓
+
+PAID
+
+↓
+
+TRIP IN PROGRESS
+
+↓
+
+COMPLETED
+
+↓
+
+CANCELLED
+
+============================================================
+SAVE PACKAGE
+============================================================
+
+Create button:
+
+SAVE DRAFT
+
+This allows the guide to continue editing later.
+
+The package must be stored in Supabase.
+
+============================================================
+FINALIZE PACKAGE
+============================================================
+
+Create button:
+
+MARK PACKAGE COMPLETE
+
+IMPORTANT:
+
+For clarity in the UI, display:
+
+"Finalize Tourism Package"
+
+instead of implying that the whole trip has already happened.
+
+When the guide clicks:
+
+FINALIZE TOURISM PACKAGE
+
+show confirmation:
+
+"Are you sure?"
+
+"After finalizing, package prices and services will be locked
+for editing. The tourist will be able to view the package and
+proceed with payment."
+
+Buttons:
+
+CANCEL
+
+FINALIZE PACKAGE
+
+After confirmation:
+
+1. Save all package items.
+2. Calculate final price.
+3. Save the 8% processing fee.
+4. Save final total.
+5. Lock package editing.
+6. Change package status to:
+
+PAYMENT_PENDING
+
+7. Notify the tourist interface.
+8. Make package visible using the same Tourism Request ID.
+
+============================================================
+PACKAGE LOCKING
+============================================================
+
+After finalization:
+
+Guide cannot:
+
+- Change prices
+- Delete services
+- Add services
+- Change accommodation
+- Change transport
+- Change food
+
+The guide can still VIEW the package.
+
+If a correction is genuinely required later, create a future
+admin-controlled amendment workflow rather than allowing silent
+price changes.
+
+============================================================
+GUIDE EARNINGS
+============================================================
+
+Guide dashboard should show:
+
+Package Total
+EcoConnect Processing Fee
+Guide/Provider Amount
+
+Do not automatically claim that the entire package total is the
+guide's income.
+
+The system must distinguish:
+
+Customer Paid Amount
+
+EcoConnect Processing Fee
+
+Service/Guide/Provider Amount
+
+This is important because homestay, transportation and food may
+belong to different local providers.
+
+============================================================
+PHASE 2
+TOURIST-SIDE TOURISM TRACKING
+============================================================
+
+Add a new tourist feature:
+
+"Track Tourism"
+
+This must appear in the tourist application.
+
+============================================================
+TRACK TOURISM SCREEN
+============================================================
+
+Tourist enters:
+
+Tourism Request ID
+
+Example:
+
+EC-2026-000124
+
+Then:
+
+TRACK MY TOURISM
+
+The system retrieves the tourism request/package from Supabase.
+
+If the ID belongs to the authenticated tourist:
+
+Show the package.
+
+A tourist must NOT be able to access another tourist's package
+simply by knowing the ID.
+
+Use:
+
+Authenticated user ID
++
+Tourism Request ID
+
+for authorization.
+
+============================================================
+TRACKING DASHBOARD
+============================================================
+
+Create a professional tourist tracking page.
+
+Top:
+
+EcoConnect Tourism
+
+Request ID:
+
+EC-2026-000124
+
+Status:
+
+PAYMENT PENDING
+
+Destination:
+
+Patratu Valley
+
+Travel Date:
+
+15 November 2026
+
+Travellers:
+
+4
+
+Duration:
+
+2 Days / 1 Night
+
+Pickup:
+
+Ranchi
+
+Drop:
+
+Ranchi
+
+============================================================
+TOURISM TIMELINE
+============================================================
+
+Show:
+
+✓ Guide Booking Confirmed
+
+✓ Tourism Package Created
+
+✓ Package Finalized
+
+● Payment Pending
+
+○ Payment Completed
+
+○ Trip Started
+
+○ Trip Completed
+
+Use a visual timeline.
+
+The status should come from Supabase.
+
+Do not hard-code the status.
+
+============================================================
+PACKAGE DETAILS FOR TOURIST
+============================================================
+
+The tourist should see everything the guide added.
+
+------------------------------------------------
+ACCOMMODATION
+------------------------------------------------
+
+Homestay name
+Location
+Room information
+Nights
+Facilities
+Images
+Price
+
+------------------------------------------------
+TRANSPORTATION
+------------------------------------------------
+
+Vehicle
+Pickup
+Drop
+Date
+Details
+Image
+Price
+
+------------------------------------------------
+FOOD
+------------------------------------------------
+
+Food name
+Meal type
+Provider
+Number of people
+Description
+Image
+Price
+
+------------------------------------------------
+GUIDE
+------------------------------------------------
+
+Guide name
+Profile image
+Languages
+Experience
+Services
+Price
+
+------------------------------------------------
+EXPERIENCES
+------------------------------------------------
+
+Experience name
+Location
+Duration
+Description
+Image
+Price
+
+============================================================
+TOURIST PRICE SUMMARY
+============================================================
+
+Show exactly:
+
+Accommodation
+Transportation
+Food
+Guide
+Experiences
+Other Services
+
+Subtotal
+
+EcoConnect Tourism Processing Fee (8%)
+
+TOTAL PAYABLE
+
+The tourist should clearly understand what they are paying for.
+
+============================================================
+PAYMENT SECTION
+============================================================
+
+Create:
+
+"Pay for Tourism Package"
+
+button.
+
+When clicked:
+
+Show payment screen.
+
+============================================================
+PAYMENT OPTIONS
+============================================================
+
+Create a professional payment interface.
+
+Options should include:
+
+UPI
+
+Cards
+
+Net Banking
+
+Wallets
+
+Other supported payment methods
+
+Use a payment provider integration that is suitable for India,
+such as Razorpay, when real payment processing is implemented.
+
+IMPORTANT:
+
+For the frontend prototype, create the complete payment UI and
+payment state architecture.
+
+Do NOT fake successful real payments.
+
+The actual payment gateway must be handled securely through a
+backend/server-side integration.
+
+Never store card numbers, CVV or sensitive payment information
+in Supabase.
+
+============================================================
+PAYMENT SUMMARY
+============================================================
+
+Before payment show:
+
+Tourism Request ID
+Destination
+Travel Date
+Number of Travellers
+
+Subtotal
+EcoConnect Fee
+Final Amount
+
+Button:
+
+PAY ₹10,368
+
+The amount must be dynamically calculated from the finalized
+package.
+
+Never allow the client to freely modify the payable amount.
+
+The backend must verify the amount.
+
+============================================================
+PAYMENT STATUS
+============================================================
+
+Use:
+
+PENDING
+
+PAYMENT_PROCESSING
+
+PAID
+
+FAILED
+
+REFUNDED
+
+CANCELLED
+
+============================================================
+PAYMENT SUCCESS
+============================================================
+
+After verified successful payment:
+
+Show:
+
+"Payment Successful"
+
+Tourism Request ID
+
+Transaction ID
+
+Amount Paid
+
+Date
+
+Destination
+
+Travel Date
+
+Button:
+
+VIEW TOURISM PACKAGE
+
+Button:
+
+BACK TO MY TRIPS
+
+============================================================
+PAYMENT FAILURE
+============================================================
+
+Show:
+
+"Payment Failed"
+
+Possible reasons:
+
+Payment cancelled
+Payment declined
+Network problem
+Payment gateway error
+
+Buttons:
+
+TRY AGAIN
+
+BACK TO PACKAGE
+
+Do not mark the package as PAID unless the backend confirms
+successful payment.
+
+============================================================
+PAYMENT SECURITY
+============================================================
+
+IMPORTANT:
+
+Do not process real payments directly from the React Native
+client using secret payment credentials.
+
+Architecture:
+
+React Native APK
+        ↓
+Supabase Edge Function / Secure Backend
+        ↓
+Payment Gateway
+        ↓
+Payment Gateway Webhook
+        ↓
+Supabase
+        ↓
+Payment Status
+        ↓
+Tourist App
+
+Never put:
+
+Payment Secret Key
+Payment Secret
+Supabase Service Role Key
+
+inside the APK.
+
+============================================================
+DATABASE DESIGN
+============================================================
+
+Create/update the following Supabase tables.
+
+------------------------------------------------
+tourism_requests
+------------------------------------------------
+
+id
+request_code
+tourist_id
+guide_id
+destination_id
+travel_date
+return_date
+number_of_travellers
+duration
+pickup_location
+drop_location
+status
+created_at
+updated_at
+
+request_code example:
+
+EC-2026-000124
+
+Must be unique.
+
+------------------------------------------------
+tourism_packages
+------------------------------------------------
+
+id
+request_id
+guide_id
+tourist_id
+destination_id
+
+subtotal
+processing_fee_percentage
+processing_fee_amount
+final_total
+
+status
+
+finalized_at
+created_at
+updated_at
+
+processing_fee_percentage must default to:
+
+8.00
+
+------------------------------------------------
+tourism_package_items
+------------------------------------------------
+
+id
+package_id
+
+category
+
+item_name
+description
+
+quantity
+unit_price
+total_price
+
+location
+start_date
+end_date
+
+provider_name
+
+image_url
+
+created_at
+updated_at
+
+Categories:
+
+homestay
+transportation
+food
+guide_service
+experience
+other
+
+------------------------------------------------
+tourism_payments
+------------------------------------------------
+
+id
+package_id
+tourist_id
+
+amount
+currency
+
+payment_method
+gateway
+
+gateway_order_id
+gateway_payment_id
+gateway_signature
+
+status
+
+paid_at
+created_at
+updated_at
+
+IMPORTANT:
+
+Do not store card numbers,
+CVV,
+UPI PIN,
+bank passwords,
+or other sensitive payment credentials.
+
+============================================================
+PACKAGE PRICE CALCULATION
+============================================================
+
+The backend must calculate the authoritative price.
+
+For each item:
+
+item_total = quantity × unit_price
+
+Package:
+
+subtotal =
+SUM(all item_total)
+
+processing_fee =
+subtotal × 0.08
+
+final_total =
+subtotal + processing_fee
+
+Do not trust a final_total sent from the mobile client.
+
+The backend/database function must recalculate it.
+
+============================================================
+DATABASE FUNCTION
+============================================================
+
+Create a secure database function or server-side calculation
+mechanism:
+
+calculate_tourism_package_total(package_id)
+
+It must:
+
+1. Read package items.
+2. Calculate subtotal.
+3. Calculate 8% processing fee.
+4. Calculate final total.
+5. Update tourism_packages.
+
+Return:
+
+subtotal
+processing_fee
+final_total
+
+============================================================
+RLS SECURITY
+============================================================
+
+Tourist:
+
+Can view their own tourism requests.
+
+Can view their own finalized packages.
+
+Can view their own package items.
+
+Can create/view their own payment records as appropriate.
+
+Cannot modify finalized package items.
+
+Guide:
+
+Can view tourism requests assigned to them.
+
+Can create packages for their assigned requests.
+
+Can add/edit/delete package items while package is DRAFT.
+
+Can finalize their own packages.
+
+Cannot change the 8% processing fee.
+
+Cannot access another guide's packages.
+
+Cannot modify packages belonging to another guide.
+
+Admin:
+
+Can monitor all tourism requests.
+
+Can view all packages.
+
+Can monitor payments.
+
+Can resolve disputes.
+
+Admin permissions must be protected by RLS.
+
+============================================================
+GUIDE PACKAGE PERMISSIONS
+============================================================
+
+A guide can only create a tourism package when:
+
+tourism_request.guide_id = authenticated guide ID
+
+A guide cannot create packages for another guide's tourist.
+
+============================================================
+TOURIST PACKAGE PERMISSIONS
+============================================================
+
+A tourist can only see:
+
+tourism_requests.tourist_id = authenticated user ID
+
+Do NOT rely on the request code alone.
+
+The request code is an identifier, not a security credential.
+
+============================================================
+IMAGE STORAGE
+============================================================
+
+Use Supabase Storage.
+
+Buckets:
+
+tourism-package-images
+guide-images
+destination-images
+
+Guide can upload images for their package items.
+
+Images must be associated with the correct package/item.
+
+After package finalization, package images remain viewable to
+the tourist.
+
+============================================================
+GUIDE PACKAGE DASHBOARD DESIGN
+============================================================
+
+Create a premium professional dashboard.
+
+Navigation:
+
+Dashboard
+Tourism Requests
+My Packages
+Bookings
+Availability
+Profile
+
+Dashboard cards:
+
+Pending Requests
+Draft Packages
+Payment Pending
+Upcoming Tours
+Completed Tours
+
+Use professional tourism-management UI.
+
+The guide should immediately understand:
+
+What needs action
+Which tourist is waiting
+Which package is incomplete
+Which packages are finalized
+Which trips are upcoming
+
+============================================================
+GUIDE PACKAGE EDITOR
+============================================================
+
+Create a professional package editor.
+
+Top:
+
+Tourist Name
+Request ID
+Destination
+Travel Date
+
+Then:
+
+Accommodation
+Transportation
+Food
+Guide Service
+Experiences
+Other Services
+
+Each section has:
+
++ Add
+
+Existing items show:
+
+Image
+Name
+Description
+Quantity
+Price
+Total
+
+Bottom:
+
+Sticky Price Summary
+
+Subtotal
+8% EcoConnect Fee
+Final Total
+
+Buttons:
+
+SAVE DRAFT
+
+FINALIZE PACKAGE
+
+============================================================
+TOURIST EXPERIENCE
+============================================================
+
+Tourist navigation should contain:
+
+Home
+Explore
+My Trips
+Track Tourism
+Profile
+
+"My Trips" should display:
+
+Upcoming
+Active
+Completed
+
+Each tourism card:
+
+Request ID
+Destination
+Travel Date
+Status
+Total Amount
+
+Button:
+
+VIEW DETAILS
+
+============================================================
+IMPORTANT DATES AND LOCATIONS
+============================================================
+
+Always clearly display:
+
+Booking Date
+Travel Date
+Return Date
+Pickup Location
+Drop Location
+Destination
+Duration
+
+Use proper Indian date formatting.
+
+Example:
+
+15 November 2026
+
+Do not show ambiguous date formats such as:
+
+11/15/26
+
+============================================================
+NOTIFICATIONS
+============================================================
+
+Prepare notification events for:
+
+Guide booking confirmed
+Package created
+Package finalized
+Payment pending
+Payment successful
+Trip reminder
+Trip started
+Trip completed
+
+For the first version, use in-app notification/state architecture.
+
+Push notifications can be connected later using Expo Notifications.
+
+============================================================
+REAL-TIME PACKAGE UPDATE
+============================================================
+
+When a guide finalizes a package:
+
+The tourist's Track Tourism screen should automatically reflect:
+
+PACKAGE READY FOR PAYMENT
+
+Use Supabase Realtime where appropriate.
+
+============================================================
+ADMIN MONITORING
+============================================================
+
+Add an Admin section:
+
+Tourism Packages
+
+Admin can see:
+
+Request ID
+Tourist
+Guide
+Destination
+Package Total
+Processing Fee
+Payment Status
+Package Status
+Travel Date
+
+Admin can filter by:
+
+Pending
+Finalized
+Payment Pending
+Paid
+Trip In Progress
+Completed
+Cancelled
+
+============================================================
+IMPORTANT FINANCIAL RULE
+============================================================
+
+The 8% EcoConnect Tourism Processing Fee is a platform fee.
+
+It is NOT a guide-controlled charge.
+
+It must always be calculated by the system:
+
+8% × package subtotal
+
+The guide must never be able to:
+
+Change 8% to another percentage
+Delete the fee
+Edit the fee amount
+Set the final total manually
+
+============================================================
+PACKAGE COMPLETION
+============================================================
+
+There are TWO different concepts and they must NOT be confused.
+
+1. PACKAGE FINALIZATION
+
+Guide action:
+
+"FINALIZE TOURISM PACKAGE"
+
+Meaning:
+
+The guide has finished preparing the package for the tourist.
+
+Result:
+
+Package becomes locked.
+
+Tourist can view it and pay.
+
+2. TRIP COMPLETION
+
+After the actual tourism experience is finished:
+
+Guide/Admin can mark:
+
+"TRIP COMPLETED"
+
+This is different from package finalization.
+
+Trip lifecycle:
+
+Booking
+↓
+Package Draft
+↓
+Package Finalized
+↓
+Payment Pending
+↓
+Paid
+↓
+Trip In Progress
+↓
+Trip Completed
+
+============================================================
+UI TEXT
+============================================================
+
+Use clear labels.
+
+Guide:
+
+"Create Tourism Package"
+
+"Save Draft"
+
+"Finalize Tourism Package"
+
+Tourist:
+
+"View Tourism Package"
+
+"Track Tourism"
+
+"Pay for Tourism Package"
+
+"Payment Successful"
+
+"Trip Completed"
+
+Avoid confusing:
+
+"Complete"
+
+buttons that could mean different things.
+
+============================================================
+EDGE CASES
+============================================================
+
+Handle:
+
+Guide cancels booking
+Tourist cancels booking
+Package has no items
+Package subtotal = ₹0
+Guide tries to finalize empty package
+Payment fails
+Payment is cancelled
+Payment succeeds but app loses internet
+Duplicate payment callback
+Tourist opens old request
+Guide tries to edit finalized package
+Unauthorized guide accesses another guide's package
+Tourist enters another person's request ID
+Destination becomes inactive
+Guide becomes unverified
+
+Do not allow invalid states.
+
+============================================================
+OFFLINE / NETWORK FAILURE
+============================================================
+
+If internet is unavailable:
+
+Show:
+
+"No internet connection."
+
+Do not falsely show:
+
+"Payment Successful"
+
+or:
+
+"Package Finalized"
+
+unless confirmed by Supabase/backend.
+
+============================================================
+SECURITY
+============================================================
+
+Never expose:
+
+Supabase service-role key
+Payment secret key
+Payment gateway secret
+Card information
+CVV
+UPI PIN
+Bank credentials
+
+Use:
+
+Supabase Auth
+RLS
+Secure backend/Edge Functions
+Payment gateway webhooks
+
+The final amount must always be verified server-side.
+
+============================================================
+EXISTING ECOCONNECT FLOW
+============================================================
+
+Keep this existing flow:
+
+Tourist
+↓
+Explore
+↓
+Patratu Valley
+↓
+Assigned Guide
+↓
+Guide Profile
+↓
+Book Guide
+↓
+Tourism Request Created
+↓
+Guide Receives Request
+↓
+Guide Creates Tourism Package
+↓
+Adds Homestay
+↓
+Adds Transportation
+↓
+Adds Traditional Food
+↓
+Adds Guide Service
+↓
+Adds Experiences
+↓
+Adds Prices + Images
+↓
+System Calculates Subtotal
+↓
+System Adds 8% EcoConnect Fee
+↓
+Final Total
+↓
+Guide Finalizes Package
+↓
+Tourist Gets Same Request ID
+↓
+Track Tourism
+↓
+View Complete Package
+↓
+Pay
+↓
+Payment Verified
+↓
+Trip
+↓
+Trip Completed
+
+============================================================
+FINAL DEVELOPMENT REQUIREMENT
+============================================================
+
+Implement this as a real Supabase-backed system.
+
+Do NOT use fake local data for the core package,
+booking, tracking, or payment state.
+
+Use Supabase database records.
+
+Do NOT make security decisions only in React Native.
+
+Use RLS and server-side validation.
+
+Do NOT trust prices sent by the client.
+
+The final product should feel like a professional
+community-based eco-tourism management platform, where:
+
+GUIDE:
+Creates and manages the tourism package.
+
+TOURIST:
+Views, tracks and pays for the package.
+
+ADMIN:
+Monitors and manages the overall platform.
+
+ECOCONNECT:
+Automatically manages the 8% tourism processing fee,
+platform operations, package calculations and secure workflow.
+
+============================================================
+FINAL TESTING CHECKLIST
+============================================================
+
+Test completely:
+
+1. Tourist creates account.
+2. Tourist logs in.
+3. Tourist books guide.
+4. Tourism Request ID is generated.
+5. Guide logs in.
+6. Guide sees request.
+7. Guide opens request.
+8. Guide creates package.
+9. Guide adds homestay.
+10. Guide adds transportation.
+11. Guide adds traditional food.
+12. Guide service is added.
+13. Guide adds experience.
+14. Guide uploads images.
+15. System calculates each item total.
+16. System calculates subtotal.
+17. System calculates 8% fee.
+18. System calculates final amount.
+19. Guide saves draft.
+20. Guide reopens draft.
+21. Guide modifies package.
+22. Guide finalizes package.
+23. Package becomes locked.
+24. Tourist opens Track Tourism.
+25. Tourist enters/opens same Request ID.
+26. Tourist sees complete package.
+27. Tourist sees dates and locations.
+28. Tourist sees all images.
+29. Tourist sees complete price breakdown.
+30. Tourist selects payment method.
+31. Payment is processed securely.
+32. Backend verifies payment.
+33. Payment status becomes PAID.
+34. Tourist sees payment confirmation.
+35. Guide sees payment status.
+36. Trip starts.
+37. Trip becomes completed.
+38. Guide cannot modify finalized package.
+39. Tourist cannot access another tourist's package.
+40. Guide cannot access another guide's package.
+41. 8% fee cannot be changed by guide.
+42. Final amount cannot be manipulated from the APK.
+43. Logout returns to Login.
+44. Android Back cannot reopen authenticated screens.
+
+Fix all TypeScript/JavaScript errors, navigation errors,
+Supabase errors, RLS errors and runtime errors before
+considering the feature complete.

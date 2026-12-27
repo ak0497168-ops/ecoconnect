@@ -1,0 +1,6 @@
+{
+  "name": "EcoConnect",
+  "description": "Explore Jharkhand's nature, discover scenic spots and local guides, and empower rural communities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
